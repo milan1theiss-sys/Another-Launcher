@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Another Launcher</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0d1410">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -77,13 +81,12 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
       <h1>Another Launcher – Gorilla Tag and more</h1>
       <p class="sub">Alle deine Spiele an einem Ort: VR, Epic Games, Roblox und Steam.</p>
       <div class="dl">
-        <button class="btn" id="dlBtn">Download APK</button>
-        <span class="meta" id="dlMeta">AnotherLauncher-v1.0.0.apk · 24 MB · Android &amp; Quest</span>
+        <a class="btn" id="dlBtn" href="AnotherLauncher-Setup.html" download="AnotherLauncher-Setup.html">Download</a>
+        <span class="meta" id="dlMeta">AnotherLauncher-Setup · für Windows-PC</span>
       </div>
-      <div class="prog hide" id="prog"><i id="progBar"></i></div>
       <div class="dl hide" id="openRow" style="margin-top:16px">
-        <button class="btn" id="openBtn">APK öffnen</button>
-        <span class="meta">Fertig heruntergeladen!</span>
+        <span class="meta">Download läuft! Schau <b style="color:var(--acc)">oben rechts</b> in deinem Browser und klick auf <b>AnotherLauncher-Setup</b>.</span>
+        <button class="btn ghost" id="openBtn">Oder direkt öffnen</button>
       </div>
     </div>
   </section>
@@ -91,8 +94,8 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
   <section class="box">
     <h2>Tipps</h2>
     <ol class="tips">
-      <li>Auf Android musst du beim ersten Mal „Installation aus unbekannten Quellen“ für deinen Browser erlauben.</li>
-      <li>Auf der Quest installierst du APKs über SideQuest mit eingeschaltetem Entwicklermodus.</li>
+      <li>Drück auf <b>Download</b>, dann oben rechts im Browser auf die Datei – der Launcher geht auf.</li>
+      <li>Im Launcher auf <b>Auf den PC installieren</b> drücken – dann ist er als App auf deinem Desktop und im Startmenü.</li>
       <li>Drück im Launcher bei Steam auf <b>Scannen</b>, damit deine Spiele gefunden werden.</li>
       <li>Der „Spielen“-Knopf startet das Spiel nur, wenn Steam, Epic oder Roblox auf dem Gerät installiert ist.</li>
       <li>Fehlt ein Spiel? Füg es mit seiner Steam-App-ID selbst hinzu.</li>
@@ -102,9 +105,8 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
   <section class="box">
     <h2>Dateien in diesem Release</h2>
     <ul class="files">
-      <li>AnotherLauncher-v1.0.0.apk <span>24 MB</span></li>
-      <li>Source code (zip) <span>3 MB</span></li>
-      <li>README.md <span>4 KB</span></li>
+      <li>AnotherLauncher-Setup.html <span>1 KB</span></li>
+      <li>Source code (index.html) <span>20 KB</span></li>
     </ul>
   </section>
 </main>
@@ -144,6 +146,9 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
 .scanbar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:10px}
 .scanbar i{display:block;height:100%;width:0;background:var(--acc2);transition:width .15s}
 .empty{color:var(--mute);padding:10px 0}
+.inst{margin:16px max(4vw,16px) 0;padding:16px 20px;border-radius:16px;border:2px solid var(--acc);background:var(--bg2);display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.inst p{margin:0}
+.inst small{display:block;color:var(--mute)}
 .foot{padding:40px max(4vw,16px);color:var(--mute);font-size:14px}
 </style>
 <div id="app" class="hide">
@@ -152,6 +157,10 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
     <input id="q" type="search" placeholder="Spiele suchen…" aria-label="Spiele suchen">
     <button class="btn ghost" id="backBtn">Zur Download-Seite</button>
   </header>
+  <div class="inst hide" id="inst">
+    <p><b>Another Launcher auf deinen PC holen</b><small id="instHint">Dann hast du ihn als App auf dem Desktop und im Startmenü.</small></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="instBtn">Auf den PC installieren</button><button class="btn ghost" id="instX">Später</button></div>
+  </div>
   <nav class="tabs">
     <a href="#vr">VR</a><a href="#epic">Epic Games</a><a href="#roblox">Roblox</a><a href="#steam">Steam</a>
   </nav>
@@ -245,13 +254,22 @@ const filter=()=>{const q=$('#q').value.trim().toLowerCase();document.querySelec
 $('#q').addEventListener('input',filter);
 
 /* Download-Seite */
-const show=v=>{$('#repo').classList.toggle('hide',v!=='app');$('#app').classList.toggle('hide',v==='app'?false:true);if(v==='app'){$('#repo').classList.add('hide')}else{$('#repo').classList.remove('hide');$('#app').classList.add('hide')}window.scrollTo(0,0)};
-$('#dlBtn').addEventListener('click',()=>{
- $('#prog').classList.remove('hide');$('#dlBtn').disabled=true;let p=0;
- const t=setInterval(()=>{p+=Math.random()*14+4;if(p>=100){p=100;clearInterval(t);$('#openRow').classList.remove('hide');$('#dlMeta').textContent='AnotherLauncher-v1.0.0.apk · heruntergeladen'}
- $('#progBar').style.width=p+'%'},180);
+const show=v=>{const a=v==='app';$('#repo').classList.toggle('hide',a);$('#app').classList.toggle('hide',!a);window.scrollTo(0,0)};
+$('#dlBtn').addEventListener('click',()=>{$('#openRow').classList.remove('hide');$('#dlMeta').textContent='AnotherLauncher-Setup · wird heruntergeladen'});
+$('#openBtn').addEventListener('click',()=>{try{localStorage.setItem('al_inst','1')}catch(e){}show('app');showInst()});
+
+/* Als App auf den PC installieren */
+let dp=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+window.addEventListener('appinstalled',()=>{$('#inst').classList.add('hide');try{localStorage.setItem('al_pc','1')}catch(e){}});
+const showInst=()=>{let done=false;try{done=localStorage.getItem('al_pc')==='1'}catch(e){}if(!standalone()&&!done)$('#inst').classList.remove('hide')};
+$('#instBtn').addEventListener('click',async()=>{
+ if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted'){$('#inst').classList.add('hide')}}
+ else $('#instHint').textContent='Klick oben rechts in der Adressleiste auf das Symbol „App installieren“ (Bildschirm mit Pfeil) – oder im Chrome-Menü ⋮ → Streamen, speichern und teilen → Seite als App installieren.';
 });
-$('#openBtn').addEventListener('click',()=>{try{localStorage.setItem('al_inst','1')}catch(e){}show('app')});
+$('#instX').addEventListener('click',()=>$('#inst').classList.add('hide'));
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 $('#backBtn').addEventListener('click',()=>show('repo'));
 
 /* Scannen */
@@ -274,7 +292,9 @@ $('#addForm').addEventListener('submit',e=>{
 
 render();
 let inst=false;try{inst=localStorage.getItem('al_inst')==='1'}catch(e){}
-if(inst)show('app');
+const h=location.hash;
+if(standalone()||h==='#launcher'||h==='#install'||inst)show('app');
+if(h==='#install'){try{localStorage.setItem('al_inst','1')}catch(e){}showInst()}
 }
 </script>
 </body>

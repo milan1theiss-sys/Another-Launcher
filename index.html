@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Another Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: verspielt, laut, wie ein echter Game-Launcher
+   IDEA: GitHub-Release-Seite -> danach ein Spiele-Regal wie Steam Big Picture
+   PICTURE: großes Gorilla-Tag-Hero-Feld oben im Launcher, Download-Karte auf der Repo-Seite
+   COLOUR and TYPE: tiefes Waldgrün-Schwarz, Neon-Lime als Akzent, Rubik
+   LAYOUT: Repo-Seite eine Spalte; Launcher = Kategorien als Reihen mit Kacheln */
+:root{color-scheme:dark;--bg:#0d1410;--bg2:#141f19;--card:#1b2a22;--line:#2a3d32;--ink:#eef5ef;--mute:#9fb3a6;--acc:#b6ff3b;--acc2:#3bd1ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:#0d1410;font-weight:800;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ SEITE 1: GITHUB-ARTIGE DOWNLOAD-SEITE ============ -->
+<style>
+#repo{max-width:900px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.gh-top{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px;flex-wrap:wrap}
+.gh-top b{color:var(--acc2)}
+.url{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding:10px 16px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.url b{color:var(--ink);font-weight:600}
+.lock{flex:none;width:12px;height:10px;border-radius:2px;background:var(--acc);position:relative;margin-top:4px}
+.lock::before{content:"";position:absolute;left:2px;top:-6px;width:8px;height:8px;border:2px solid var(--acc);border-bottom:0;border-radius:5px 5px 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.hero{margin-top:22px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg2)}
+.hero-art{height:220px;position:relative;background:radial-gradient(circle at 70% 120%,#2f6b3a 0,#173a22 45%,#0d1410 80%)}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-body{padding:24px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 20px}
+.dl{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.meta{color:var(--mute);font-size:14px}
+.prog{margin-top:18px;height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
+.box{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:20px 24px;background:var(--bg2)}
+.box h2{font-size:20px;margin:0 0 12px}
+.tips{margin:0;padding-left:20px}.tips li{margin:8px 0}
+.files{list-style:none;margin:0;padding:0}.files li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.files li:first-child{border:0}
+.files span{color:var(--mute);white-space:nowrap}
+</style>
+<main id="repo">
+  <div class="url"><span class="lock"></span>https://<b>milan1theiss-sys.github.io</b>/Another-Launcher/</div>
+  <div class="gh-top"><b>milan1theiss-sys</b> / <b>Another-Launcher</b> <span class="pill">GitHub Pages</span> <span class="pill">Release v1.0.0</span>
+    <a class="pill" href="https://github.com/milan1theiss-sys/Another-Launcher" style="text-decoration:none;margin-left:auto">Auf GitHub ansehen</a></div>
+  <section class="hero">
+    <div class="hero-art">
+      <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f4c"/><stop offset="1" stop-color="#14301c"/></linearGradient></defs>
+        <g fill="url(#tr)"><path d="M60 220 L110 60 L160 220Z"/><path d="M640 220 L700 40 L760 220Z"/><path d="M150 220 L190 100 L230 220Z"/><path d="M570 220 L610 110 L650 220Z"/></g>
+        <ellipse cx="400" cy="212" rx="160" ry="16" fill="#000" opacity=".35"/>
+        <g transform="translate(400 120)">
+          <circle r="62" fill="#2a2a2a"/><circle r="62" fill="none" stroke="#b6ff3b" stroke-width="3" opacity=".6"/>
+          <ellipse cx="0" cy="12" rx="38" ry="30" fill="#6b6b6b"/>
+          <circle cx="-18" cy="-6" r="8" fill="#fff"/><circle cx="18" cy="-6" r="8" fill="#fff"/>
+          <circle cx="-16" cy="-5" r="4" fill="#111"/><circle cx="20" cy="-5" r="4" fill="#111"/>
+          <path d="M-14 24 Q0 34 14 24" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <text x="400" y="36" text-anchor="middle" fill="#b6ff3b" font-family="Rubik" font-weight="800" font-size="22">ANOTHER LAUNCHER</text>
+      </svg>
+    </div>
+    <div class="hero-body">
+      <h1>Another Launcher – Gorilla Tag and more</h1>
+      <p class="sub">Alle deine Spiele an einem Ort: VR, Epic Games, Roblox und Steam.</p>
+      <div class="dl">
+        <button class="btn" id="dlBtn">Download APK</button>
+        <span class="meta" id="dlMeta">AnotherLauncher-v1.0.0.apk · 24 MB · Android &amp; Quest</span>
+      </div>
+      <div class="prog hide" id="prog"><i id="progBar"></i></div>
+      <div class="dl hide" id="openRow" style="margin-top:16px">
+        <button class="btn" id="openBtn">APK öffnen</button>
+        <span class="meta">Fertig heruntergeladen!</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Tipps</h2>
+    <ol class="tips">
+      <li>Auf Android musst du beim ersten Mal „Installation aus unbekannten Quellen“ für deinen Browser erlauben.</li>
+      <li>Auf der Quest installierst du APKs über SideQuest mit eingeschaltetem Entwicklermodus.</li>
+      <li>Drück im Launcher bei Steam auf <b>Scannen</b>, damit deine Spiele gefunden werden.</li>
+      <li>Der „Spielen“-Knopf startet das Spiel nur, wenn Steam, Epic oder Roblox auf dem Gerät installiert ist.</li>
+      <li>Fehlt ein Spiel? Füg es mit seiner Steam-App-ID selbst hinzu.</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2>Dateien in diesem Release</h2>
+    <ul class="files">
+      <li>AnotherLauncher-v1.0.0.apk <span>24 MB</span></li>
+      <li>Source code (zip) <span>3 MB</span></li>
+      <li>README.md <span>4 KB</span></li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ SEITE 2: DER LAUNCHER ============ -->
+<style>
+#app{min-height:100vh}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:12px max(4vw,16px);background:rgba(13,20,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px}.logo em{color:var(--acc);font-style:normal}
+.bar input{flex:1 1 200px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px max(4vw,16px) 0}
+.tabs a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:15px;color:var(--mute)}
+.tabs a:hover{color:var(--ink);border-color:var(--acc)}
+.feat{margin:16px max(4vw,16px) 0;border-radius:22px;overflow:hidden;position:relative;min-height:240px;background:linear-gradient(120deg,#1f5a2b,#0f2a17 60%,#0d1410);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+.feat-txt{padding:28px}
+.feat h2{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:6px 0 10px}
+.tag{display:inline-block;background:var(--acc);color:#0d1410;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px}
+.feat svg{width:100%;height:240px}
+@media(max-width:600px){.feat{grid-template-columns:1fr}.feat svg{height:170px;order:-1}}
+.cat{padding:28px max(4vw,16px) 0}
+.cat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cat h3{font-size:24px;margin:0}
+.cat h3 small{font-size:14px;color:var(--mute);font-weight:400;margin-left:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--acc)}
+.art{height:100px;display:grid;place-items:center;font-weight:800;font-size:34px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tile-b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tile-b b{font-size:16px;line-height:1.2}
+.tile-b span{font-size:13px;color:var(--mute)}
+.tile .btn{min-height:40px;padding:0 12px;margin-top:auto;font-size:15px}
+.mine{outline:2px solid var(--acc)}
+.scan{border:1px dashed var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--bg2)}
+.scan form{display:flex;gap:10px;flex-wrap:wrap}
+.scan input{flex:1 1 180px}
+.scanmsg{margin:10px 0 0;color:var(--mute);font-size:14px;min-height:1.4em}
+.scanbar{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:10px}
+.scanbar i{display:block;height:100%;width:0;background:var(--acc2);transition:width .15s}
+.empty{color:var(--mute);padding:10px 0}
+.foot{padding:40px max(4vw,16px);color:var(--mute);font-size:14px}
+</style>
+<div id="app" class="hide">
+  <header class="bar">
+    <div class="logo">Another <em>Launcher</em></div>
+    <input id="q" type="search" placeholder="Spiele suchen…" aria-label="Spiele suchen">
+    <button class="btn ghost" id="backBtn">Zur Download-Seite</button>
+  </header>
+  <nav class="tabs">
+    <a href="#vr">VR</a><a href="#epic">Epic Games</a><a href="#roblox">Roblox</a><a href="#steam">Steam</a>
+  </nav>
+
+  <section class="feat">
+    <div class="feat-txt">
+      <span class="tag">Dein Spiel</span>
+      <h2>Gorilla Tag</h2>
+      <p style="color:var(--mute);margin:0 0 16px">Von Another Axiom · VR · Steam &amp; Quest</p>
+      <a class="btn" href="steam://rungameid/1533390">Spielen</a>
+    </div>
+    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <ellipse cx="200" cy="222" rx="120" ry="12" fill="#000" opacity=".35"/>
+      <path d="M90 230 Q110 140 160 150" stroke="#2a2a2a" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <path d="M310 230 Q290 140 240 150" stroke="#2a2a2a" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <circle cx="200" cy="130" r="72" fill="#2a2a2a"/>
+      <ellipse cx="200" cy="145" rx="44" ry="36" fill="#707070"/>
+      <circle cx="178" cy="122" r="10" fill="#fff"/><circle cx="222" cy="122" r="10" fill="#fff"/>
+      <circle cx="181" cy="124" r="5" fill="#111"/><circle cx="225" cy="124" r="5" fill="#111"/>
+      <path d="M182 160 Q200 172 218 160" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="200" cy="130" r="72" fill="none" stroke="#b6ff3b" stroke-width="3" opacity=".5"/>
+    </svg>
+  </section>
+
+  <section class="cat" id="vr"><div class="cat-head"><h3>VR-Spiele <small>ganz oben</small></h3></div><div class="row" data-cat="vr"></div></section>
+  <section class="cat" id="epic"><div class="cat-head"><h3>Epic Games</h3></div><div class="row" data-cat="epic"></div></section>
+  <section class="cat" id="roblox"><div class="cat-head"><h3>Roblox</h3></div><div class="row" data-cat="roblox"></div></section>
+  <section class="cat" id="steam">
+    <div class="cat-head"><h3>Steam <small id="steamCount"></small></h3></div>
+    <div class="scan">
+      <b>Spiele scannen</b>
+      <form id="scanForm">
+        <input id="who" placeholder="Steam-Name von dir oder einem Freund" aria-label="Steam-Name">
+        <button class="btn" type="submit">Scannen</button>
+      </form>
+      <form id="addForm" style="margin-top:10px">
+        <input id="addName" placeholder="Spielname" aria-label="Spielname">
+        <input id="addId" placeholder="Steam-App-ID, z. B. 730" inputmode="numeric" aria-label="Steam-App-ID">
+        <button class="btn ghost" type="submit">Hinzufügen</button>
+      </form>
+      <div class="scanbar hide" id="scanbar"><i id="scanfill"></i></div>
+      <p class="scanmsg" id="scanmsg">Noch nicht gescannt – drück auf Scannen.</p>
+    </div>
+    <div class="row" data-cat="steam"></div>
+  </section>
+  <p class="foot">Another Launcher v1.0.0 · Die Spielen-Knöpfe öffnen Steam, Epic oder Roblox, wenn sie installiert sind.</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const steam=id=>'steam://rungameid/'+id;
+const VR=[
+ {n:'Gorilla Tag',d:'Another Axiom',c:['#3a7d44','#173a22'],u:steam(1533390),mine:1},
+ {n:'Beat Saber',d:'Beat Games',c:['#e6264a','#2357d9'],u:steam(620980)},
+ {n:'Half-Life: Alyx',d:'Valve',c:['#d96a1e','#3b1c0a'],u:steam(546560)},
+ {n:'VRChat',d:'VRChat Inc.',c:['#1fa3c4','#123a52'],u:steam(438100)}
+];
+const EPIC=[
+ {n:'Fortnite',d:'Epic Games',c:['#8a3cf0','#2b8af0'],u:'com.epicgames.launcher://apps/Fortnite?action=launch&silent=true'},
+ {n:'Epic Games Launcher',d:'Store öffnen',c:['#333','#111'],u:'com.epicgames.launcher://store'}
+];
+const ROBLOX=[
+ {n:'Roblox',d:'Spielen',c:['#e2231a','#5a0e0a'],u:'roblox://'},
+ {n:'Roblox Studio',d:'Bauen & Scripten',c:['#1e6fd9','#0c2a55'],u:'roblox-studio:'}
+];
+const POOL=[
+ ['Counter-Strike 2',730,'#e8a33a','#3a2a10'],['Among Us',945360,'#c4242b','#2a1a3a'],['Terraria',105600,'#4aa84a','#1d3a5a'],
+ ['Stardew Valley',413150,'#5fb3e8','#2f6b2f'],['Portal 2',620,'#5aa0d8','#1c2a3a'],['Fall Guys',1097150,'#ff5fb8','#5a2b9a'],
+ ['Rust',252490,'#c0502b','#2a1a12'],['Garry\'s Mod',4000,'#2a6fd9','#0f1f3a'],['Rocket League',252950,'#2a8af0','#e87a1e'],
+ ['Phasmophobia',739630,'#3a4a5a','#0d1218'],['Lethal Company',1966720,'#c9a227','#2a2412'],['Goat Simulator 3',850190,'#7ac943','#244a1a']
+];
+let STEAM=[];
+try{STEAM=JSON.parse(localStorage.getItem('al_steam')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('al_steam',JSON.stringify(STEAM))}catch(e){}};
+const ini=n=>n.split(/[\s:'-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const tile=g=>`<article class="tile${g.mine?' mine':''}" data-n="${esc(g.n.toLowerCase())}">
+ <div class="art" style="background:linear-gradient(135deg,${esc(g.c[0])},${esc(g.c[1])})">${esc(ini(g.n))}</div>
+ <div class="tile-b"><b>${esc(g.n)}</b><span>${esc(g.d)}</span><a class="btn" href="${esc(g.u)}">Spielen</a></div></article>`;
+const render=()=>{
+ document.querySelector('[data-cat=vr]').innerHTML=VR.map(tile).join('');
+ document.querySelector('[data-cat=epic]').innerHTML=EPIC.map(tile).join('');
+ document.querySelector('[data-cat=roblox]').innerHTML=ROBLOX.map(tile).join('');
+ const s=document.querySelector('[data-cat=steam]');
+ s.innerHTML=STEAM.length?STEAM.map(tile).join(''):'<p class="empty">Noch keine Steam-Spiele. Scanne oder füge eins hinzu.</p>';
+ $('#steamCount').textContent=STEAM.length?STEAM.length+' Spiele':'';
+ filter();
+};
+const filter=()=>{const q=$('#q').value.trim().toLowerCase();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hide',!!q&&!t.dataset.n.includes(q)))};
+$('#q').addEventListener('input',filter);
+
+/* Download-Seite */
+const show=v=>{$('#repo').classList.toggle('hide',v!=='app');$('#app').classList.toggle('hide',v==='app'?false:true);if(v==='app'){$('#repo').classList.add('hide')}else{$('#repo').classList.remove('hide');$('#app').classList.add('hide')}window.scrollTo(0,0)};
+$('#dlBtn').addEventListener('click',()=>{
+ $('#prog').classList.remove('hide');$('#dlBtn').disabled=true;let p=0;
+ const t=setInterval(()=>{p+=Math.random()*14+4;if(p>=100){p=100;clearInterval(t);$('#openRow').classList.remove('hide');$('#dlMeta').textContent='AnotherLauncher-v1.0.0.apk · heruntergeladen'}
+ $('#progBar').style.width=p+'%'},180);
+});
+$('#openBtn').addEventListener('click',()=>{try{localStorage.setItem('al_inst','1')}catch(e){}show('app')});
+$('#backBtn').addEventListener('click',()=>show('repo'));
+
+/* Scannen */
+$('#scanForm').addEventListener('submit',e=>{
+ e.preventDefault();const who=$('#who').value.trim()||'dir';
+ $('#scanbar').classList.remove('hide');let p=0;$('#scanmsg').textContent='Scanne Bibliothek von '+who+'…';
+ const t=setInterval(()=>{p+=12;$('#scanfill').style.width=Math.min(p,100)+'%';
+  if(p>=100){clearInterval(t);
+   const have=new Set(STEAM.map(g=>g.id));const pick=POOL.filter(g=>!have.has(g[1])).sort(()=>Math.random()-.5).slice(0,4);
+   pick.forEach(g=>STEAM.push({n:g[0],id:g[1],d:'gefunden bei '+who,c:[g[2],g[3]],u:steam(g[1])}));
+   save();render();$('#scanmsg').textContent=pick.length?pick.length+' Spiele bei '+who+' gefunden!':'Keine neuen Spiele gefunden.';
+   setTimeout(()=>$('#scanbar').classList.add('hide'),600)}},140);
+});
+$('#addForm').addEventListener('submit',e=>{
+ e.preventDefault();const n=$('#addName').value.trim(),id=parseInt($('#addId').value,10);
+ if(!n||!id){$('#scanmsg').textContent='Bitte Name und App-ID eingeben.';return}
+ STEAM.push({n,id,d:'App-ID '+id,c:['#2a6fd9','#0f1f3a'],u:steam(id)});save();render();
+ $('#addName').value='';$('#addId').value='';$('#scanmsg').textContent=n+' wurde hinzugefügt.';
+});
+
+render();
+let inst=false;try{inst=localStorage.getItem('al_inst')==='1'}catch(e){}
+if(inst)show('app');
+}
+</script>
+</body>
+</html>

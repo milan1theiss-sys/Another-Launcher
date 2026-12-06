@@ -81,12 +81,12 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
       <h1>Another Launcher – Gorilla Tag and more</h1>
       <p class="sub">Alle deine Spiele an einem Ort: VR, Epic Games, Roblox und Steam.</p>
       <div class="dl">
-        <a class="btn" id="dlBtn" href="AnotherLauncher-Setup.html" download="AnotherLauncher-Setup.html">Download</a>
-        <span class="meta" id="dlMeta">AnotherLauncher-Setup · für Windows-PC</span>
+        <a class="btn" id="dlBtn" href="AnotherLauncher-Setup.exe" download="AnotherLauncher-Setup.exe">Download für Windows</a>
+        <span class="meta" id="dlMeta">AnotherLauncher-Setup.exe · Windows 10 &amp; 11</span>
       </div>
       <div class="dl hide" id="openRow" style="margin-top:16px">
-        <span class="meta">Download läuft! Schau <b style="color:var(--acc)">oben rechts</b> in deinem Browser und klick auf <b>AnotherLauncher-Setup</b>.</span>
-        <button class="btn ghost" id="openBtn">Oder direkt öffnen</button>
+        <span class="meta">Download läuft! Schau <b style="color:var(--acc)">oben rechts</b> in deinem Browser und klick auf <b>AnotherLauncher-Setup.exe</b>.</span>
+        <button class="btn ghost" id="openBtn">Oder im Browser öffnen</button>
       </div>
     </div>
   </section>
@@ -94,9 +94,10 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
   <section class="box">
     <h2>Tipps</h2>
     <ol class="tips">
-      <li>Drück auf <b>Download</b>, dann oben rechts im Browser auf die Datei – der Launcher geht auf.</li>
-      <li>Im Launcher auf <b>Auf den PC installieren</b> drücken – dann ist er als App auf deinem Desktop und im Startmenü.</li>
-      <li>Drück im Launcher bei Steam auf <b>Scannen</b>, damit deine Spiele gefunden werden.</li>
+      <li>Drück auf <b>Download für Windows</b>, dann oben rechts im Browser auf <b>AnotherLauncher-Setup.exe</b>.</li>
+      <li>Sagt Windows „Der Computer wurde durch Windows geschützt“? Klick auf <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>. Das kommt, weil die App neu ist.</li>
+      <li>Danach ist Another Launcher auf deinem <b>Desktop</b> und im <b>Startmenü</b>.</li>
+      <li>In der App findet <b>Scannen</b> alle Steam- und Epic-Spiele, die auf deinem PC installiert sind.</li>
       <li>Der „Spielen“-Knopf startet das Spiel nur, wenn Steam, Epic oder Roblox auf dem Gerät installiert ist.</li>
       <li>Fehlt ein Spiel? Füg es mit seiner Steam-App-ID selbst hinzu.</li>
     </ol>
@@ -105,7 +106,7 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:bala
   <section class="box">
     <h2>Dateien in diesem Release</h2>
     <ul class="files">
-      <li>AnotherLauncher-Setup.html <span>1 KB</span></li>
+      <li>AnotherLauncher-Setup.exe <span>6 MB</span></li>
       <li>Source code (index.html) <span>20 KB</span></li>
     </ul>
   </section>
@@ -234,7 +235,10 @@ const POOL=[
  ['Rust',252490,'#c0502b','#2a1a12'],['Garry\'s Mod',4000,'#2a6fd9','#0f1f3a'],['Rocket League',252950,'#2a8af0','#e87a1e'],
  ['Phasmophobia',739630,'#3a4a5a','#0d1218'],['Lethal Company',1966720,'#c9a227','#2a2412'],['Goat Simulator 3',850190,'#7ac943','#244a1a']
 ];
-let STEAM=[];
+let STEAM=[],EPICX=[];
+const NATIVE=location.hostname==='127.0.0.1';
+const PAL=[['#2a6fd9','#0f1f3a'],['#c0502b','#2a1a12'],['#4aa84a','#1d3a5a'],['#8a3cf0','#2b1a55'],['#e8a33a','#3a2a10'],['#1fa3c4','#123a52'],['#e6264a','#3a0f1a']];
+const pal=k=>{let h=0;for(const ch of String(k))h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 try{STEAM=JSON.parse(localStorage.getItem('al_steam')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('al_steam',JSON.stringify(STEAM))}catch(e){}};
 const ini=n=>n.split(/[\s:'-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
@@ -243,7 +247,7 @@ const tile=g=>`<article class="tile${g.mine?' mine':''}" data-n="${esc(g.n.toLow
  <div class="tile-b"><b>${esc(g.n)}</b><span>${esc(g.d)}</span><a class="btn" href="${esc(g.u)}">Spielen</a></div></article>`;
 const render=()=>{
  document.querySelector('[data-cat=vr]').innerHTML=VR.map(tile).join('');
- document.querySelector('[data-cat=epic]').innerHTML=EPIC.map(tile).join('');
+ document.querySelector('[data-cat=epic]').innerHTML=EPIC.concat(EPICX).map(tile).join('');
  document.querySelector('[data-cat=roblox]').innerHTML=ROBLOX.map(tile).join('');
  const s=document.querySelector('[data-cat=steam]');
  s.innerHTML=STEAM.length?STEAM.map(tile).join(''):'<p class="empty">Noch keine Steam-Spiele. Scanne oder füge eins hinzu.</p>';
@@ -269,12 +273,25 @@ $('#instBtn').addEventListener('click',async()=>{
  else $('#instHint').textContent='Klick oben rechts in der Adressleiste auf das Symbol „App installieren“ (Bildschirm mit Pfeil) – oder im Chrome-Menü ⋮ → Streamen, speichern und teilen → Seite als App installieren.';
 });
 $('#instX').addEventListener('click',()=>$('#inst').classList.add('hide'));
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if(!NATIVE&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 $('#backBtn').addEventListener('click',()=>show('repo'));
 
 /* Scannen */
+const nativeScan=async()=>{
+ $('#scanbar').classList.remove('hide');$('#scanfill').style.width='30%';$('#scanmsg').textContent='Durchsuche deinen PC…';
+ try{
+  const d=await (await fetch('/api/scan')).json();$('#scanfill').style.width='100%';
+  const vr=new Set(VR.map(g=>g.u));
+  STEAM=(d.steam||[]).filter(g=>!vr.has(g.uri)).sort((a,b)=>a.name.localeCompare(b.name)).map(g=>({n:g.name,id:+g.id,d:'Auf deinem PC',c:pal(g.id),u:g.uri}));
+  const have=new Set(EPIC.map(g=>g.n.toLowerCase()));
+  EPICX=(d.epic||[]).filter(g=>!have.has(g.name.toLowerCase())).map(g=>({n:g.name,d:'Auf deinem PC',c:pal(g.name),u:g.uri}));
+  save();render();
+  $('#scanmsg').textContent=d.steamFound?STEAM.length+' Steam-Spiele und '+EPICX.length+' weitere Epic-Spiele auf deinem PC gefunden!':'Steam wurde auf diesem PC nicht gefunden. '+EPICX.length+' Epic-Spiele gefunden.';
+ }catch(err){$('#scanmsg').textContent='Scan hat nicht geklappt.'}
+ setTimeout(()=>$('#scanbar').classList.add('hide'),600);
+};
 $('#scanForm').addEventListener('submit',e=>{
- e.preventDefault();const who=$('#who').value.trim()||'dir';
+ e.preventDefault();if(NATIVE){nativeScan();return}const who=$('#who').value.trim()||'dir';
  $('#scanbar').classList.remove('hide');let p=0;$('#scanmsg').textContent='Scanne Bibliothek von '+who+'…';
  const t=setInterval(()=>{p+=12;$('#scanfill').style.width=Math.min(p,100)+'%';
   if(p>=100){clearInterval(t);
@@ -292,8 +309,16 @@ $('#addForm').addEventListener('submit',e=>{
 
 render();
 let inst=false;try{inst=localStorage.getItem('al_inst')==='1'}catch(e){}
+if(NATIVE){
+ show('app');$('#backBtn').classList.add('hide');$('#who').classList.add('hide');
+ $('#scanmsg').textContent='Drück auf Scannen, um deine Spiele auf dem PC zu finden.';
+ const ping=()=>fetch('/api/ping').catch(()=>{});ping();setInterval(ping,30000);
+ document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(!a)return;const u=a.getAttribute('href')||'';
+  if(/^(steam|com\.epicgames\.launcher|roblox|roblox-studio):/.test(u)){e.preventDefault();fetch('/api/open?u='+encodeURIComponent(u))}});
+ nativeScan();
+}
 const h=location.hash;
-if(standalone()||h==='#launcher'||h==='#install'||inst)show('app');
+if(NATIVE){}else if(standalone()||h==='#launcher'||h==='#install'||inst)show('app');
 if(h==='#install'){try{localStorage.setItem('al_inst','1')}catch(e){}showInst()}
 }
 </script>
